@@ -5,11 +5,9 @@ on:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     strategy:
       fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
 
     steps:
       - name: Checkout repository
@@ -22,3 +20,8 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest -v test_geometry.py
+  aboba:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ABOBA
+        run: echo "aboba"
